@@ -1,0 +1,4 @@
+body { font-family: system-ui, sans-serif; background: #fafaf9; color: #1c1917; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+main { text-align: center; }
+button { font: inherit; padding: .5rem 1.25rem; border-radius: .5rem; border: 1px solid #7C5CBA; background: #7C5CBA; color: #fff; cursor: pointer; }
+a { color: #7C5CBA; }

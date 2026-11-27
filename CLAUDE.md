@@ -1,44 +1,23 @@
-# iorlas.com — Personal Website Rebuild
+# iorlas.com — Personal Website
 
 ## Project Context
 
-This is Denis Tomilin's personal website at iorlas.com. It's being rebuilt from Docusaurus to Astro + Tailwind.
-
-**Full project brief:** Read `~/Documents/Knowledge/Projects/084-personal-website/README.md` for complete context including:
-- Who Denis is (career, credentials, positioning)
-- Design direction and references
-- Content architecture
-- Brand guidelines
+Denis Tomilin's personal website at iorlas.com. Astro + Tailwind (migrated from Docusaurus; old site in `_archive/`).
+Brand notes: `docs/brand.md`.
 
 ## Repository
 
 - **Repo:** github.com/iorlas/iorlas.github.io
-- **Production:** https://iorlas.com (GitHub Pages, custom domain via CNAME)
-- **Deployment:** GitHub Actions → GitHub Pages (push to main auto-deploys)
+- **Production:** https://iorlas.com (GitHub Pages, custom domain via `public/CNAME`)
+- **Deployment:** GitHub Actions → GitHub Pages (push to main auto-deploys; a cron rebuild publishes future-dated posts)
 
-## Phase 1: Scaffold (do this first)
+## Sections
 
-1. Create branch `feat/astro-rebuild`
-2. Move all existing content to `_archive/` (don't delete — IT Squad Ops guide has real content)
-3. Initialize Astro project with:
-   - Astro + TypeScript
-   - Tailwind CSS
-   - Content Collections for blog + guides
-   - ESLint + Prettier
-4. Create minimal landing page ("Hello, I'm Denis Tomilin")
-5. Update `.github/workflows/deploy.yml` for Astro build
-6. Preserve `CNAME` file in `public/` for custom domain
-7. Push, verify deployment works on the branch
-8. Merge to main only when deployment is confirmed working
-
-## Phase 2: Content & Design
-
-See README.md for full content plan. Key pages:
-- `/` — Profile landing page (hero + highlights)
-- `/about` — Professional bio
-- `/guides/` — Knowledge bases (migrate IT Squad Ops, add agentic AI)
-- `/projects/` — Kay, brainstorm skill, notable builds
-- `/blog/` — Posts (Content Collection)
+- `/` — Profile landing page
+- `/blog/` — Posts (Content Collection), RSS at `/rss.xml`
+- `/trainings/` — AI training programs
+- `/travel/` — City travel guides
+- `/demos/` — Standalone HTML/JS demos
 
 ## Tech Stack
 
@@ -71,6 +50,13 @@ Example: `src/content/blog/2026/03/2026-03-25-how-ai-agents-remember.md`
 Frontmatter: `title`, `date`, `description`, `tags`. Optional: `draft` (default false).
 URLs: `/blog/{date}-{slug}` (folder path stripped via `generateId` in content config).
 RSS feed: `/rss.xml`
+
+## Demos Contract
+
+Each demo is a self-contained folder `public/demos/<slug>/` with `index.html` plus its own CSS, JS and images.
+Assets use relative paths. Optional `demo.json`: `title`, `description`, `date` (YYYY-MM-DD), `hidden`.
+`src/pages/demos/index.astro` lists the folders at build time. Never add `public/demos/index.html` (it would clash with that page).
+URL: `/demos/<slug>/`. `public/demos/hello/` is a hidden template.
 
 ## Do NOT
 

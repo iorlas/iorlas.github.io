@@ -1,0 +1,78 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import Layout from "../../layouts/Layout.astro";
+
+// Each demo is a self-contained folder in public/demos/<slug>/ with an index.html.
+// Optional public/demos/<slug>/demo.json: { "title", "description", "date" }.
+// Without demo.json, the title comes from the page's <title> and the slug.
+interface Demo {
+  slug: string;
+  title: string;
+  description: string;
+  date?: Date;
+}
+
+const root = path.join(process.cwd(), "public", "demos");
+const demos: Demo[] = [];
+
+if (fs.existsSync(root)) {
+  for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name.startsWith(".") || entry.name.startsWith("_")) continue;
+    const dir = path.join(root, entry.name);
+    const indexFile = path.join(dir, "index.html");
+    if (!fs.existsSync(indexFile)) continue;
+
+    let meta: { title?: string; description?: string; date?: string; hidden?: boolean } = {};
+    const metaFile = path.join(dir, "demo.json");
+    if (fs.existsSync(metaFile)) meta = JSON.parse(fs.readFileSync(metaFile, "utf8"));
+    if (meta.hidden) continue;
+
+    const html = fs.readFileSync(indexFile, "utf8");
+    const htmlTitle = html.match(/<title>([^<]*)<\/title>/i)?.[1]?.trim();
+
+    demos.push({
+      slug: entry.name,
+      title: meta.title || htmlTitle || entry.name,
+      description: meta.description || "",
+      date: meta.date ? new Date(meta.date) : undefined,
+    });
+  }
+}
+
+demos.sort((a, b) => (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0) || a.title.localeCompare(b.title));
+---
+
+<Layout title="Demos — Denis Tomilin" description="Small interactive demos and experiments">
+    <main class="max-w-[720px] mx-auto px-6 pt-8 sm:pt-14 pb-16">
+
+      <h1 class="text-3xl font-bold text-stone-900 mb-3">Demos</h1>
+      <p class="text-[15px] text-stone-500 leading-relaxed mb-12">
+        Small interactive pages and experiments. Each one opens on its own.
+      </p>
+
+      {demos.length === 0 && <p class="text-[15px] text-stone-500">Nothing here yet.</p>}
+
+      <div class="space-y-3">
+        {demos.map((demo) => (
+          <a
+            href={`/demos/${demo.slug}/`}
+            class="flex items-center justify-between gap-4 bg-white border border-stone-200 rounded-lg px-5 py-4 hover:border-iris/30 transition-colors group"
+          >
+            <span>
+              <span class="block text-[15px] font-semibold text-stone-800 group-hover:text-iris transition-colors">
+                {demo.title}
+              </span>
+              {demo.description && <span class="block text-[13px] text-stone-500 mt-0.5">{demo.description}</span>}
+            </span>
+            {demo.date && (
+              <span class="text-xs font-mono text-stone-500 shrink-0">
+                {demo.date.toLocaleDateString("en-US", { month: "short", year: "numeric" })}
+              </span>
+            )}
+          </a>
+        ))}
+      </div>
+
+    </main>
+</Layout>
