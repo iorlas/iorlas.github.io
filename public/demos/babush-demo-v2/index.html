@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гигахрущ: Кто виноват</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=VT323&family=PT+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { width: 100%; height: 100%; display: block; outline: none; }
+  #vhs { position: fixed; top: 4.5vh; left: 4vw; font: 4.2vh 'VT323', monospace; color: #e8f0ff;
+         text-shadow: 0 0 6px #9cf, 2px 0 #f0a, -2px 0 #0ff; letter-spacing: .1em; pointer-events: none; opacity: .85; }
+  #vhs .rec { color: #ff3b3b; text-shadow: 0 0 8px #f00; }
+  #date { position: fixed; bottom: 5vh; right: 5vw; font: 4.2vh 'VT323', monospace; color: #e8f0ff;
+          text-shadow: 0 0 6px #9cf, 2px 0 #f0a, -2px 0 #0ff; pointer-events: none; opacity: .85; }
+  #fps { position: fixed; top: 6px; right: 8px; font: 12px monospace; color: #6f6; opacity: .6; pointer-events: none; }
+  #subs { position: fixed; left: 0; right: 0; bottom: 11vh; text-align: center; pointer-events: none; }
+  #subs .ru { display: inline-block; font: 4.6vh 'Russo One', 'Arial Black', sans-serif; color: #fff3d6;
+              text-shadow: 0 0 2px #000, 0 3px 0 #000, 0 0 24px rgba(255,120,40,.55); padding: 0 1em; }
+  #subs .en { display: block; margin-top: .6vh; font: italic 2.4vh 'PT Serif', serif; color: #cfd8e8; text-shadow: 0 2px 4px #000; opacity: .9; }
+  #subs.shout .ru { font-size: 8vh; color: #ff4632; text-shadow: 0 0 2px #000, 0 4px 0 #300, 0 0 40px rgba(255,30,10,.9);
+                    animation: shake .09s infinite; }
+  #subs.reply .ru { color: #ffc6f0; font-size: 3.8vh; }
+  @keyframes shake { 0%{transform:translate(2px,-1px) rotate(-1deg)} 50%{transform:translate(-3px,2px) rotate(1.2deg)} 100%{transform:translate(1px,1px)} }
+  #card { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+          pointer-events: none; opacity: 0; transition: opacity .8s; }
+  #card .big { font: 15vh 'Russo One', sans-serif; color: #ff2a1a; letter-spacing: .06em;
+               text-shadow: 0 0 30px rgba(255,40,20,.9), 0 0 90px rgba(255,0,0,.5), 4px 4px 0 #200; }
+  #card .small { font: 3.6vh 'Russo One', sans-serif; color: #f3e6c8; letter-spacing: .35em; margin-top: 2vh;
+                 text-shadow: 0 0 12px rgba(255,180,80,.6); }
+  #card .star { font-size: 9vh; color: #ff2a1a; text-shadow: 0 0 30px #f00; margin-bottom: 1vh; }
+  #card.blink .big { animation: blink .5s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .15 } }
+  #start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 2vh;
+           background: rgba(0,0,0,.55); cursor: pointer; z-index: 5; }
+  #start .b { font: 7vh 'Russo One', sans-serif; color: #ff2a1a; text-shadow: 0 0 30px rgba(255,40,20,.9); }
+  #start .s { font: 2.4vh 'VT323', monospace; color: #e8f0ff; letter-spacing: .2em; }
+  #help { position: fixed; bottom: 6px; left: 8px; font: 11px monospace; color: #888; opacity: .55; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="vhs"><span class="rec">●</span> PLAY &nbsp;SP</div>
+<div id="date">23.11.1987 &nbsp;<span id="clock">23:47:12</span></div>
+<div id="subs"></div>
+<div id="card"></div>
+<div id="fps"></div>
+<div id="start"><div class="b">▶ ВКЛЮЧИТЬ</div><div class="s">ЗВУК ОБЯЗАТЕЛЕН · CLICK TO PLAY WITH SOUND</div></div>
+<div id="help">SPACE pause · R restart · F free camera</div>
+<script src="https://cdn.jsdelivr.net/npm/babylonjs@9.36.0/babylon.js"></script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
